@@ -12,9 +12,9 @@ The AI MUST read source and target objects from the paths defined here. These ar
 ### 0.1 Base Objects Repository Path
 
 ```
-BASE_OBJECTS_REPO_PATH:  <______________________________________________>
-BASE_OBJECTS_BRANCH:     <______________________________________________>
-BASE_OBJECTS_AL_ROOT:    <______________________________________________>
+BASE_OBJECTS_REPO_PATH: https://github.com/arpitshrivastava29/Upgrade-Rules/tree/main/BaseLineObjects
+BASE_OBJECTS_BRANCH: https://github.com/arpitshrivastava29/Upgrade-Rules
+BASE_OBJECTS_AL_ROOT: https://github.com/arpitshrivastava29/Upgrade-Rules/tree/main/BaseLineObjects
 ```
 
 > All custom events, custom fields logic hooks, and merged customizations that are NOT India Localization go here.
@@ -22,9 +22,9 @@ BASE_OBJECTS_AL_ROOT:    <______________________________________________>
 ### 0.2 India Localization Repository Path (GST / TDS / TCS)
 
 ```
-INDIA_LOCALIZATION_REPO_PATH:  <______________________________________________>
-INDIA_LOCALIZATION_BRANCH:     <______________________________________________>
-INDIA_LOCALIZATION_AL_ROOT:    <______________________________________________>
+INDIA_LOCALIZATION_REPO_PATH: https://github.com/arpitshrivastava29/Upgrade-Rules
+INDIA_LOCALIZATION_BRANCH: https://github.com/arpitshrivastava29/Upgrade-Rules
+INDIA_LOCALIZATION_AL_ROOT: https://github.com/arpitshrivastava29/Upgrade-Rules
 ```
 
 > This path is **READ-ONLY for reference only**. The AI MUST NOT merge, migrate, or move India GST / India TDS / India TCS code into the Base Objects. See Section 9 for the mandatory handling procedure.
@@ -32,8 +32,8 @@ INDIA_LOCALIZATION_AL_ROOT:    <______________________________________________>
 ### 0.3 Output / Merge Working Path
 
 ```
-MERGE_OUTPUT_PATH:        <______________________________________________>
-DISCREPANCY_DOC_PATH:     <______________________________________________>
+MERGE_OUTPUT_PATH: Download Directly
+DISCREPANCY_DOC_PATH: Download Directly
 ```
 
 ---
