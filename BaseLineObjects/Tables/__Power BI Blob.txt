@@ -1,0 +1,37 @@
+﻿
+OBJECT Table 2000000144 Power BI Blob
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=ENU=Power BI Blob;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Id                  ;GUID          ;CaptionML=ENU=Id }
+    { 2   ;   ;Blob File           ;BLOB          ;CaptionML=ENU=Blob File }
+    { 3   ;   ;Name                ;Text200       ;CaptionML=ENU=Name }
+    { 4   ;   ;Version             ;Integer       ;CaptionML=ENU=Version }
+    { 5   ;   ;GP Enabled          ;Boolean       ;CaptionML=ENU=GP Enabled }
+  }
+  KEYS
+  {
+    {    ;Id                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

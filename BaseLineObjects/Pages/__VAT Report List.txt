@@ -1,0 +1,141 @@
+﻿
+OBJECT Page 744 VAT Report List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=ENU=VAT Returns;
+    ApplicationArea=#Basic,#Suite;
+    DeleteAllowed=No;
+    SourceTable=Table740;
+    SourceTableView=WHERE(VAT Report Config. Code=CONST(VAT Return));
+    PageType=List;
+    UsageCategory=ReportsAndAnalysis;
+    CardPageID=VAT Report;
+    OnAfterGetRecord=BEGIN
+                       ReturnPeriodEnabled := "Return Period No." <> '';
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           ReturnPeriodEnabled := "Return Period No." <> '';
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 7       ;1   ;Action    ;
+                      Name=Create From VAT Return Period;
+                      CaptionML=ENU=Create From VAT Return Period;
+                      ToolTipML=ENU=Create a new VAT return from an existing VAT return period.;
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetLines;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 VATReturnPeriod@1000 : Record 737;
+                                 VATReportMgt@1001 : Codeunit 737;
+                               BEGIN
+                                 IF PAGE.RUNMODAL(0,VATReturnPeriod) = ACTION::LookupOK THEN
+                                   VATReportMgt.CreateVATReturnFromVATPeriod(VATReturnPeriod);
+                               END;
+                                }
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=ENU=&Line;
+                      Image=Line }
+      { 18      ;2   ;Action    ;
+                      Name=Card;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=ENU=Card;
+                      ToolTipML=ENU=View or change detailed information about the record on the document or journal line.;
+                      ApplicationArea=#Basic,#Suite;
+                      Image=EditLines;
+                      OnAction=BEGIN
+                                 PAGE.RUN(PAGE::"VAT Report",Rec);
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      Name=Open VAT Return Period Card;
+                      CaptionML=ENU=Open VAT Return Period Card;
+                      ToolTipML=ENU=Open the VAT return period card for the selected VAT return.;
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=ReturnPeriodEnabled;
+                      Image=ShowList;
+                      OnAction=VAR
+                                 VATReportMgt@1000 : Codeunit 737;
+                               BEGIN
+                                 VATReportMgt.OpenVATPeriodCardFromVATReturn(Rec);
+                               END;
+                                }
+      { 3       ;1   ;Action    ;
+                      Name=Report Setup;
+                      CaptionML=ENU=Report Setup;
+                      ToolTipML=ENU=Specifies the setup that will be used for the VAT reports submission.;
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 743;
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      Image=Setup;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=ENU=Specifies the number of the involved entry or record, according to the specified number series.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=ENU=Specifies the appropriate configuration code.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Report Config. Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=ENU=Specifies if the VAT report is a standard report, or if it is related to a previously submitted VAT report.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Report Type" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=ENU=Specifies the start date of the report period for the VAT report.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Start Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=ENU=Specifies the end date of the report period for the VAT report.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="End Date" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=ENU=Specifies the status of the VAT report.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Status }
+
+  }
+  CODE
+  {
+    VAR
+      ReturnPeriodEnabled@1000 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

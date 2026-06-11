@@ -1,0 +1,83 @@
+﻿
+OBJECT Table 743 VAT Report Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=VAT Report Setup;
+    LookupPageID=Page743;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary key         ;Code10        ;CaptionML=ENU=Primary key }
+    { 2   ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=ENU=No. Series }
+    { 3   ;   ;Modify Submitted Reports;Boolean   ;CaptionML=ENU=Allow Modification }
+    { 4   ;   ;VAT Return No. Series;Code20       ;TableRelation="No. Series";
+                                                   CaptionML=ENU=VAT Return No. Series }
+    { 20  ;   ;VAT Return Period No. Series;Code20;TableRelation="No. Series";
+                                                   CaptionML=ENU=VAT Return Period No. Series }
+    { 21  ;   ;Report Version      ;Code10        ;TableRelation="VAT Reports Configuration"."VAT Report Version" WHERE (VAT Report Type=CONST(VAT Return));
+                                                   CaptionML=ENU=Report Version }
+    { 22  ;   ;Period Reminder Time;Integer       ;CaptionML=ENU=Period Reminder Time;
+                                                   MinValue=0 }
+    { 23  ;   ;Update Period Job Frequency;Option ;OnValidate=VAR
+                                                                VATReportMgt@1000 : Codeunit 737;
+                                                              BEGIN
+                                                                VATReportMgt.CreateAndStartAutoUpdateVATReturnPeriodJob(Rec);
+                                                              END;
+
+                                                   CaptionML=ENU=Update Period Job Frequency;
+                                                   OptionCaptionML=ENU=Never,Daily,Weekly;
+                                                   OptionString=Never,Daily,Weekly }
+    { 24  ;   ;Manual Receive Period CU ID;Integer;TableRelation="CodeUnit Metadata".ID;
+                                                   CaptionML=ENU=Manual Receive Period CU ID }
+    { 25  ;   ;Manual Receive Period CU Cap;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Codeunit),
+                                                                                                                Object ID=FIELD(Manual Receive Period CU ID)));
+                                                   CaptionML=ENU=Manual Receive Period CU Cap;
+                                                   Editable=No }
+    { 26  ;   ;Auto Receive Period CU ID;Integer  ;TableRelation="CodeUnit Metadata".ID;
+                                                   OnValidate=VAR
+                                                                VATReportMgt@1000 : Codeunit 737;
+                                                              BEGIN
+                                                                VATReportMgt.CreateAndStartAutoUpdateVATReturnPeriodJob(Rec);
+                                                              END;
+
+                                                   CaptionML=ENU=Auto Receive Period CU ID }
+    { 27  ;   ;Auto Receive Period CU Cap;Text250 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Codeunit),
+                                                                                                                Object ID=FIELD(Auto Receive Period CU ID)));
+                                                   CaptionML=ENU=Auto Receive Period CU Cap;
+                                                   Editable=No }
+    { 28  ;   ;Receive Submitted Return CU ID;Integer;
+                                                   TableRelation="CodeUnit Metadata".ID;
+                                                   CaptionML=ENU=Receive Submitted Return CU ID }
+    { 29  ;   ;Receive Submitted Return CUCap;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Codeunit),
+                                                                                                                Object ID=FIELD(Receive Submitted Return CU ID)));
+                                                   CaptionML=ENU=Receive Submitted Return CUCap;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Primary key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

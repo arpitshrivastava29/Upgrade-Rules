@@ -1,0 +1,54 @@
+﻿
+OBJECT Codeunit 2000000008 Upgrade Triggers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [Business]
+    PROCEDURE OnCheckPreconditionsPerDatabase@1();
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnCheckPreconditionsPerCompany@2();
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnUpgradePerDatabase@3();
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnUpgradePerCompany@4();
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnValidateUpgradePerDatabase@5();
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnValidateUpgradePerCompany@6();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

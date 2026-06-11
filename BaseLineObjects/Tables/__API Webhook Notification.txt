@@ -1,0 +1,44 @@
+﻿
+OBJECT Table 2000000096 API Webhook Notification
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    ReplicateData=No;
+    CaptionML=ENU=API Webhook Notification;
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;GUID          ;CaptionML=ENU=ID }
+    { 2   ;   ;Subscription ID     ;Text150       ;CaptionML=ENU=Subscription ID }
+    { 3   ;   ;Created By User SID ;GUID          ;TableRelation=User."User Security ID";
+                                                   CaptionML=ENU=Created By User SID }
+    { 4   ;   ;Entity Key Value    ;Text250       ;CaptionML=ENU=Entity Key Value }
+    { 5   ;   ;Last Modified Date Time;DateTime   ;CaptionML=ENU=Last Modified Date Time }
+    { 6   ;   ;Change Type         ;Option        ;CaptionML=ENU=Change Type;
+                                                   OptionCaptionML=ENU=Created,Updated,Deleted,Collection;
+                                                   OptionString=Created,Updated,Deleted,Collection }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+    {    ;Subscription ID                          }
+    {    ;Last Modified Date Time                  }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

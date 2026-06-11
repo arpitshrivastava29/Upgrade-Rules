@@ -1,0 +1,34 @@
+﻿
+OBJECT Codeunit 5881 Phys. Invt. Order-Reopen (Y/N)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    TableNo=5875;
+    OnRun=VAR
+            PhysInvtOrderHeader@1000 : Record 5875;
+          BEGIN
+            PhysInvtOrderHeader.COPY(Rec);
+
+            IF CONFIRM(ConfirmReopenQst,FALSE) THEN
+              CODEUNIT.RUN(CODEUNIT::"Phys. Invt. Order-Reopen",PhysInvtOrderHeader);
+
+            Rec := PhysInvtOrderHeader;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ConfirmReopenQst@1000 : TextConst 'ENU=Do you want to reopen the order?';
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,43 @@
+﻿
+OBJECT Table 1662 Payroll Import Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    ReplicateData=No;
+    CaptionML=ENU=Payroll Import Buffer;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=ENU=Entry No. }
+    { 10  ;   ;Transaction date    ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=ENU=Transaction date }
+    { 11  ;   ;Account No.         ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=ENU=Account No. }
+    { 12  ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=ENU=Amount }
+    { 13  ;   ;Description         ;Text100       ;DataClassification=SystemMetadata;
+                                                   CaptionML=ENU=Description }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

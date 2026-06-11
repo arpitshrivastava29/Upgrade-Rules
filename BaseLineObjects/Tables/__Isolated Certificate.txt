@@ -1,0 +1,120 @@
+﻿
+OBJECT Table 1262 Isolated Certificate
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    Permissions=TableData 1262=rimd,
+                TableData 1263=rimd;
+    OnInsert=BEGIN
+               Code := GetNextAvailableCode;
+               IF ExistsInIsolatedStorage THEN
+                 ERROR(CertCodeExistsErr);
+             END;
+
+    OnDelete=BEGIN
+               CertificateManagement.DeleteCertAndPasswordFromIsolatedStorage(Rec);
+             END;
+
+    ReplicateData=No;
+    CaptionML=ENU=Isolated Certificate;
+    LookupPageID=Page1262;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=ENU=Code;
+                                                   Editable=No }
+    { 2   ;   ;Scope               ;Option        ;InitValue=Company;
+                                                   CaptionML=ENU=Available To;
+                                                   OptionCaptionML=ENU=,Company,User,Company and User;
+                                                   OptionString=,Company,User,CompanyAndUser;
+                                                   NotBlank=Yes }
+    { 3   ;   ;Password            ;Text50        ;ExtendedDatatype=Masked;
+                                                   CaptionML=ENU=Password }
+    { 4   ;   ;Expiry Date         ;DateTime      ;CaptionML=ENU=Expiry Date;
+                                                   Editable=No }
+    { 5   ;   ;Has Private Key     ;Boolean       ;CaptionML=ENU=Has Private Key;
+                                                   Editable=No }
+    { 6   ;   ;Name                ;Text50        ;CaptionML=ENU=Name;
+                                                   NotBlank=Yes }
+    { 7   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=ENU=User ID }
+    { 8   ;   ;Company ID          ;Text30        ;DataClassification=OrganizationIdentifiableInformation;
+                                                   CaptionML=ENU=Company ID }
+    { 10  ;   ;ThumbPrint          ;Text50        ;CaptionML=ENU=ThumbPrint;
+                                                   Editable=No }
+    { 13  ;   ;Issued By           ;Text250       ;CaptionML=ENU=Issued By;
+                                                   Editable=No }
+    { 14  ;   ;Issued To           ;Text250       ;CaptionML=ENU=Issued To;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Code,Name                                }
+  }
+  CODE
+  {
+    VAR
+      CertCodeTxt@1001 : TextConst '@@@={Locked};ENU=CERT';
+      CertStartCodeNumberTxt@1011 : TextConst '@@@={Locked};ENU=0000000000';
+      CertCodeExistsErr@1002 : TextConst 'ENU=This Cert code is being already used in Isolated storage.';
+      CertNoSeriesDescriptionTxt@1004 : TextConst 'ENU=Certificates No. Series';
+      CertificateManagement@1005 : Codeunit 1259;
+
+    PROCEDURE IsCertificateExpired@3() : Boolean;
+    BEGIN
+      IF ThumbPrint <> '' THEN
+        EXIT("Expiry Date" < CURRENTDATETIME);
+    END;
+
+    LOCAL PROCEDURE GetNextAvailableCode@17() : Code[20];
+    VAR
+      NoSeriesTenant@1000 : Record 1263;
+    BEGIN
+      IF NOT NoSeriesTenant.GET(CertCodeTxt) THEN BEGIN
+        NoSeriesTenant.InitNoSeries(CertCodeTxt,CertNoSeriesDescriptionTxt,CertStartCodeNumberTxt);
+        NoSeriesTenant.GET(CertCodeTxt);
+      END;
+      EXIT(NoSeriesTenant.GetNextAvailableCode);
+    END;
+
+    PROCEDURE SetScope@2();
+    VAR
+      User@1000 : Record 2000000120;
+    BEGIN
+      User.GET(USERSECURITYID);
+      CASE Scope OF
+        Scope::Company:
+          VALIDATE("Company ID",COMPANYNAME);
+        Scope::User:
+          VALIDATE("User ID",User."User Name");
+        Scope::CompanyAndUser:
+          BEGIN
+            VALIDATE("Company ID",COMPANYNAME);
+            VALIDATE("User ID",User."User Name");
+          END;
+      END;
+      MODIFY;
+    END;
+
+    LOCAL PROCEDURE ExistsInIsolatedStorage@11() : Boolean;
+    BEGIN
+      EXIT(ISOLATEDSTORAGE.CONTAINS(Code,CertificateManagement.GetCertDataScope(Rec)));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

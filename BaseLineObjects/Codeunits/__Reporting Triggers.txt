@@ -1,0 +1,59 @@
+﻿
+OBJECT Codeunit 2000000005 Reporting Triggers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [Business]
+    PROCEDURE GetPrinterName@1(ReportID@1000 : Integer;VAR PrinterName@1001 : Text[250]);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE GetPaperTrayForReport@2(ReportID@1000 : Integer;VAR FirstPage@1001 : Integer;VAR DefaultPage@1002 : Integer;VAR LastPage@1003 : Integer);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE HasCustomLayout@3(ObjectType@1004 : 'Report,Page';ObjectID@1000 : Integer;VAR LayoutType@1002 : 'None,RDLC,Word');
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE MergeDocument@4(ObjectType@1006 : 'Report,Page';ObjectID@1000 : Integer;ReportAction@1001 : 'SaveAsPdf,SaveAsWord,SaveAsExcel,Preview,Print,SaveAsHtml';XmlData@1002 : InStream;FileName@1003 : Text);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE ReportGetCustomRdlc@5(ReportId@1000 : Integer;VAR RdlcText@1001 : Text);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE ScheduleReport@6(ReportId@1000 : Integer;RequestPageXml@1001 : Text;VAR Scheduled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE SubstituteReport@7(ReportId@1000 : Integer;RunMode@1003 : 'Normal,ParametersOnly,Execute,Print,SaveAs,RunModal';RequestPageXml@1001 : Text;RecordRef@1004 : RecordRef;VAR NewReportId@1002 : Integer);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

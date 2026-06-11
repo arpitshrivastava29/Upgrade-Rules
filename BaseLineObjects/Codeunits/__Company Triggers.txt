@@ -1,0 +1,34 @@
+﻿
+OBJECT Codeunit 2000000003 Company Triggers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [Business]
+    PROCEDURE OnCompanyOpen@1();
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnCompanyClose@2();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

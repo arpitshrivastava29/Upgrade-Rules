@@ -1,0 +1,47 @@
+﻿
+OBJECT Table 2000000200 NAV App Tenant Operation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    ReplicateData=No;
+    CaptionML=ENU=NAV App Tenant Operation;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Operation ID        ;GUID          ;CaptionML=ENU=Operation ID }
+    { 2   ;   ;Started On          ;DateTime      ;CaptionML=ENU=Started On }
+    { 3   ;   ;Operation Type      ;Option        ;CaptionML=ENU=Operation Type;
+                                                   OptionCaptionML=ENU=DeployTarget,DeployPackage;
+                                                   OptionString=DeployTarget,DeployPackage }
+    { 4   ;   ;Status              ;Option        ;CaptionML=ENU=Status;
+                                                   OptionCaptionML=ENU=Unknown,InProgress,Failed,Completed,NotFound;
+                                                   OptionString=Unknown,InProgress,Failed,Completed,NotFound }
+    { 5   ;   ;Details             ;BLOB          ;CaptionML=ENU=Details }
+    { 6   ;   ;Metadata Version    ;Integer       ;CaptionML=ENU=Metadata Version }
+    { 7   ;   ;Metadata            ;BLOB          ;CaptionML=ENU=Metadata }
+    { 8   ;   ;Metadata Key        ;Text250       ;CaptionML=ENU=Metadata Key }
+    { 9   ;   ;Description         ;Text250       ;CaptionML=ENU=Description }
+  }
+  KEYS
+  {
+    {    ;Operation ID                            ;Clustered=Yes }
+    {    ;Operation Type,Metadata Key              }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

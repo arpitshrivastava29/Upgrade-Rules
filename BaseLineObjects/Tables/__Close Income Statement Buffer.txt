@@ -1,0 +1,37 @@
+﻿
+OBJECT Table 347 Close Income Statement Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    ReplicateData=No;
+    CaptionML=ENU=Close Income Statement Buffer;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Closing Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=ENU=Closing Date }
+    { 2   ;   ;G/L Account No.     ;Code20        ;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=ENU=G/L Account No. }
+  }
+  KEYS
+  {
+    {    ;Closing Date,G/L Account No.            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

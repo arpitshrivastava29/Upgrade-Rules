@@ -1,0 +1,29 @@
+﻿
+OBJECT Codeunit 2000000009 Debugger Triggers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [Business]
+    PROCEDURE OnDebuggerBreak@1(ErrorMessage@1000 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

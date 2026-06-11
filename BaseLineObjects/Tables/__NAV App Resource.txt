@@ -1,0 +1,38 @@
+﻿
+OBJECT Table 2000000176 NAV App Resource
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    ReplicateData=No;
+    CaptionML=ENU=NAV App Resource;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Package ID          ;GUID          ;CaptionML=ENU=Package ID }
+    { 2   ;   ;Type                ;Integer       ;CaptionML=ENU=Type }
+    { 3   ;   ;Name                ;Text250       ;CaptionML=ENU=Name }
+    { 4   ;   ;Content             ;BLOB          ;CaptionML=ENU=Content }
+    { 5   ;   ;Hash                ;Text64        ;CaptionML=ENU=Hash }
+  }
+  KEYS
+  {
+    {    ;Package ID,Type,Name                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

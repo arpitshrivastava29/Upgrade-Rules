@@ -1,0 +1,42 @@
+﻿
+OBJECT Table 2000000197 Token Cache
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    ReplicateData=No;
+    CaptionML=ENU=Token Cache;
+  }
+  FIELDS
+  {
+    { 1   ;   ;User Security ID    ;GUID          ;TableRelation=User."User Security ID";
+                                                   TestTableRelation=No;
+                                                   CaptionML=ENU=User Security ID }
+    { 2   ;   ;User Unique ID      ;GUID          ;CaptionML=ENU=User Unique ID }
+    { 3   ;   ;Tenant ID           ;GUID          ;CaptionML=ENU=Tenant ID }
+    { 4   ;   ;Cache Write Time    ;DateTime      ;CaptionML=ENU=Cache Write Time }
+    { 5   ;   ;Cache Data          ;BLOB          ;CaptionML=ENU=Cache Data }
+    { 6   ;   ;User String Unique ID;Text80       ;CaptionML=ENU=User String Unique ID }
+    { 7   ;   ;Tenant String Unique ID;Text80     ;CaptionML=ENU=Tenant String Unique ID }
+  }
+  KEYS
+  {
+    {    ;User Security ID                        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

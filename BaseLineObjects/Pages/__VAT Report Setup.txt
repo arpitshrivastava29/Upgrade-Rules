@@ -1,0 +1,136 @@
+﻿
+OBJECT Page 743 VAT Report Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=VAT Report Setup;
+    ApplicationArea=#Basic,#Suite;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table743;
+    PageType=Card;
+    UsageCategory=Administration;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=ENU=General }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=ENU=Specifies if users can modify VAT reports that have been submitted to the tax authorities. If the field is left blank, users must create a corrective or supplementary VAT report instead.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Modify Submitted Reports" }
+
+    { 1904569201;1;Group  ;
+                CaptionML=ENU=Numbering }
+
+    { 7   ;2   ;Field     ;
+                Name=EC Sales List No. Series;
+                ToolTipML=ENU=Specifies the number series from which entry or record numbers are assigned to new entries or records.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. Series" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=ENU=Specifies the number series that is used for VAT return records.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Return No. Series" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=ENU=Specifies the number series that is used for the VAT return period records.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Return Period No. Series" }
+
+    { 3   ;1   ;Group     ;
+                Name=Return Period;
+                GroupType=Group }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=ENU=Specifies the VAT report version that is used for the VAT reporting periods.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report Version" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=ENU=Specifies the period in days that is used to notify about an open VAT report period with upcoming due date.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Period Reminder Time" }
+
+    { 16  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 10  ;3   ;Field     ;
+                CaptionML=ENU=Manual Receive Codeunit ID;
+                ToolTipML=ENU=Specifies the codeunit ID associated with a manual receipt of the VAT return periods.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Manual Receive Period CU ID";
+                Importance=Additional }
+
+    { 13  ;3   ;Field     ;
+                CaptionML=ENU=Manual Receive Codeunit Caption;
+                ToolTipML=ENU=Specifies the codeunit caption associated with a manual receipt of the VAT return periods.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Manual Receive Period CU Cap";
+                Importance=Additional }
+
+    { 15  ;3   ;Field     ;
+                CaptionML=ENU=Receive Submitted Return Codeunit ID;
+                ToolTipML=ENU=Specifies the codeunit ID associated with a receipt of the submitted VAT returns.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Receive Submitted Return CU ID";
+                Importance=Additional }
+
+    { 9   ;3   ;Field     ;
+                CaptionML=ENU=Receive Submitted Return Codeunit Caption;
+                ToolTipML=ENU=Specifies the codeunit caption associated with a receipt of the submitted VAT returns.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Receive Submitted Return CUCap";
+                Importance=Additional }
+
+    { 17  ;2   ;Group     ;
+                Name=Auto Update Job;
+                GroupType=Group }
+
+    { 19  ;3   ;Field     ;
+                ToolTipML=ENU=Specifies the job frequency for an automatic update of the VAT return periods.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Update Period Job Frequency" }
+
+    { 11  ;3   ;Field     ;
+                CaptionML=ENU=Auto Receive Codeunit ID;
+                ToolTipML=ENU=Specifies the codeunit ID associated with an automatic receipt of the VAT return periods.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Auto Receive Period CU ID";
+                Importance=Additional }
+
+    { 14  ;3   ;Field     ;
+                CaptionML=ENU=Auto Receive Codeunit Caption;
+                ToolTipML=ENU=Specifies the codeunit caption associated with an automatic receipt of the VAT return periods.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Auto Receive Period CU Cap";
+                Importance=Additional }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

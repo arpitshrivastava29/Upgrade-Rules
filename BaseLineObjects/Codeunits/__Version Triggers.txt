@@ -1,0 +1,39 @@
+﻿
+OBJECT Codeunit 2000000001 Version Triggers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [Business]
+    PROCEDURE GetApplicationVersion@1(VAR Version@1000 : Text[248]);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE GetReleaseVersion@2(VAR Version@1000 : Text[50]);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE GetApplicationBuild@3(VAR Build@1000 : Text[80]);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

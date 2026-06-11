@@ -1,0 +1,37 @@
+﻿
+OBJECT Table 2000000004 Permission Set
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    DataCaptionFields=Role ID,Name;
+    ReplicateData=No;
+    CaptionML=ENU=Permission Set;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Role ID             ;Code20        ;CaptionML=ENU=Role ID }
+    { 2   ;   ;Name                ;Text30        ;CaptionML=ENU=Name }
+    { 3   ;   ;Hash                ;Text250       ;CaptionML=ENU=Hash }
+  }
+  KEYS
+  {
+    {    ;Role ID                                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,35 @@
+﻿
+OBJECT Table 2000000162 NAV App Capabilities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    ReplicateData=No;
+    CaptionML=ENU=NAV App Capabilities;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Package ID          ;GUID          ;CaptionML=ENU=Package ID }
+    { 2   ;   ;Capability ID       ;Integer       ;CaptionML=ENU=Capability ID }
+  }
+  KEYS
+  {
+    {    ;Package ID,Capability ID                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

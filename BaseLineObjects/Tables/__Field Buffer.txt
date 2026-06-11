@@ -1,0 +1,39 @@
+﻿
+OBJECT Table 8450 Field Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    ReplicateData=No;
+    CaptionML=ENU=Field Buffer;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Order               ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=ENU=Order }
+    { 2   ;   ;Table ID            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=ENU=Table ID }
+    { 3   ;   ;Field ID            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=ENU=Field ID }
+  }
+  KEYS
+  {
+    {    ;Order                                   ;Clustered=Yes }
+    {    ;Table ID,Field ID                        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

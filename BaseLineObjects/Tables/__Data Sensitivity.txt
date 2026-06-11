@@ -1,0 +1,62 @@
+﻿
+OBJECT Table 2000000159 Data Sensitivity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    ReplicateData=No;
+    CaptionML=ENU=Data Sensitivity;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company Name        ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=ENU=Company Name }
+    { 2   ;   ;Table No            ;Integer       ;CaptionML=ENU=Table No }
+    { 3   ;   ;Field No            ;Integer       ;CaptionML=ENU=Field No }
+    { 4   ;   ;Table Caption       ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Table No)));
+                                                   CaptionML=ENU=Table Caption }
+    { 5   ;   ;Field Caption       ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table No),
+                                                                                                   No.=FIELD(Field No)));
+                                                   CaptionML=ENU=Field Caption }
+    { 6   ;   ;Field Type          ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.Type WHERE (TableNo=FIELD(Table No),
+                                                                                        No.=FIELD(Field No)));
+                                                   CaptionML=ENU=Field Type;
+                                                   OptionCaptionML=ENU=TableFilter,RecordID,OemText,Date,Time,DateFormula,Decimal,Media,MediaSet,Text,Code,Binary,BLOB,Boolean,Integer,OemCode,Option,BigInteger,Duration,GUID,DateTime;
+                                                   OptionString=TableFilter,RecordID,OemText,Date,Time,DateFormula,Decimal,Media,MediaSet,Text,Code,Binary,BLOB,Boolean,Integer,OemCode,Option,BigInteger,Duration,GUID,DateTime }
+    { 7   ;   ;Data Sensitivity    ;Option        ;CaptionML=ENU=Data Sensitivity;
+                                                   OptionCaptionML=ENU=Unclassified,Sensitive,Personal,Company Confidential,Normal;
+                                                   OptionString=Unclassified,Sensitive,Personal,Company Confidential,Normal }
+    { 8   ;   ;Last Modified By    ;GUID          ;CaptionML=ENU=Last Modified By }
+    { 9   ;   ;Last Modified       ;DateTime      ;CaptionML=ENU=Last Modified }
+    { 10  ;   ;Data Classification ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.DataClassification WHERE (TableNo=FIELD(Table No),
+                                                                                                      No.=FIELD(Field No)));
+                                                   CaptionML=ENU=Data Classification;
+                                                   OptionCaptionML=ENU=CustomerContent,ToBeClassified,EndUserIdentifiableInformation,AccountData,EndUserPseudonymousIdentifiers,OrganizationIdentifiableInformation,SystemMetadata;
+                                                   OptionString=CustomerContent,ToBeClassified,EndUserIdentifiableInformation,AccountData,EndUserPseudonymousIdentifiers,OrganizationIdentifiableInformation,SystemMetadata }
+  }
+  KEYS
+  {
+    {    ;Company Name,Table No,Field No          ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

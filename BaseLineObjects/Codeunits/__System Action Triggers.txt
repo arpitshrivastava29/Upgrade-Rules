@@ -1,0 +1,69 @@
+﻿
+OBJECT Codeunit 2000000006 System Action Triggers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [Business]
+    PROCEDURE GetDefaultRoleCenterID@1(VAR ID@1001 : Integer);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE CustomizeChart@2(VAR TempChart@1000 : TEMPORARY Record 2000000078;VAR LookupOK@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OpenSettings@3();
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OpenContactMSSales@4();
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OpenDebugger@5();
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnEditInExcel@6(ServiceName@1000 : Text[240];ODataFilter@1001 : Text);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE InvokeExtensionInstallation@7(AppId@1000 : Text;ResponseUrl@1001 : Text);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OpenLastErrorPage@8();
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE GetSupportInformation@9(VAR Name@1000 : Text;VAR Email@1001 : Text;VAR Url@1002 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

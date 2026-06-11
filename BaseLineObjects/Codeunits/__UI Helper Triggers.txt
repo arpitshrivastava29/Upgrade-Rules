@@ -1,0 +1,54 @@
+﻿
+OBJECT Codeunit 2000000004 UI Helper Triggers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [Business]
+    PROCEDURE AutoFormatTranslate@1(AutoFormatType@1000 : Integer;AutoFormatExpr@1001 : Text[80];VAR Translation@1002 : Text[80]);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE GetDefaultRoundingPrecision@2(VAR AmountRoundingPrecision@1000 : Decimal);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE CaptionClassTranslate@3(Language@1000 : Integer;CaptionExpr@1001 : Text[1024];VAR Translation@1002 : Text[1024]);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE GetSystemIndicator@5(VAR Text@1000 : Text[250];VAR Style@1001 : 'Standard,Accent1,Accent2,Accent3,Accent4,Accent5,Accent6,Accent7,Accent8,Accent9');
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE GetCueStyle@4(TableId@1000 : Integer;FieldNo@1002 : Integer;CueValue@1001 : Decimal;VAR StyleText@1003 : Text);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE GetApplicationLanguage@6(VAR Language@1000 : Integer);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

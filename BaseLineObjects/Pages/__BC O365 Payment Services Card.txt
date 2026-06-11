@@ -1,0 +1,36 @@
+﻿
+OBJECT Page 2351 BC O365 Payment Services Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=Online Payments;
+    PageType=Card;
+    RefreshOnActivate=Yes;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Part      ;
+                Name=PaymentServicesSubpage;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                PagePartID=Page2348;
+                PartType=Page;
+                UpdatePropagation=Both }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

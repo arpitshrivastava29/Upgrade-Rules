@@ -1,0 +1,40 @@
+﻿
+OBJECT Table 5066 Job Responsibility
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Code,Description;
+    CaptionML=ENU=Job Responsibility;
+    LookupPageID=Page5080;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=ENU=Code;
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text100       ;CaptionML=ENU=Description }
+    { 3   ;   ;No. of Contacts     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Contact Job Responsibility" WHERE (Job Responsibility Code=FIELD(Code)));
+                                                   CaptionML=ENU=No. of Contacts;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

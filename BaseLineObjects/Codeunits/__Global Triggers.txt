@@ -1,0 +1,73 @@
+﻿
+OBJECT Codeunit 2000000002 Global Triggers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [Business]
+    PROCEDURE GetGlobalTableTriggerMask@1(TableID@1000 : Integer;VAR TableTriggerMask@1001 : Integer);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnGlobalInsert@2(RecRef@1000 : RecordRef);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnGlobalModify@3(RecRef@1000 : RecordRef;xRecRef@1001 : RecordRef);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnGlobalDelete@4(RecRef@1000 : RecordRef);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnGlobalRename@5(RecRef@1000 : RecordRef;xRecRef@1001 : RecordRef);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE GetDatabaseTableTriggerSetup@6(TableId@1000 : Integer;VAR OnDatabaseInsert@1001 : Boolean;VAR OnDatabaseModify@1002 : Boolean;VAR OnDatabaseDelete@1003 : Boolean;VAR OnDatabaseRename@1004 : Boolean);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnDatabaseInsert@7(RecRef@1000 : RecordRef);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnDatabaseModify@8(RecRef@1000 : RecordRef);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnDatabaseDelete@9(RecRef@1000 : RecordRef);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE OnDatabaseRename@10(RecRef@1000 : RecordRef;xRecRef@1001 : RecordRef);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

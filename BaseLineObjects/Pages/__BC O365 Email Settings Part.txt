@@ -1,0 +1,69 @@
+﻿
+OBJECT Page 2328 BC O365 Email Settings Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=" ";
+    SourceTable=Table2118;
+    DelayedInsert=Yes;
+    SourceTableView=SORTING(Email)
+                    ORDER(Ascending);
+    PageType=ListPart;
+    OnNewRecord=BEGIN
+                  RecipientType := RecipientType::CC;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Email;
+                OnValidate=BEGIN
+                             IF (Email = '') AND (xRec.Email <> '') THEN
+                               CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=ENU=CC/BCC;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=RecipientType }
+
+    { 8   ;1   ;Field     ;
+                Name=EditDefaultMessages;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=EditDefaultEmailMessageLbl;
+                Editable=False;
+                Style=StandardAccent;
+                StyleExpr=TRUE;
+                OnDrillDown=BEGIN
+                              PAGE.RUNMODAL(PAGE::"BC O365 Default Email Messages");
+                            END;
+
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      EditDefaultEmailMessageLbl@1001 : TextConst 'ENU=Change default email messages';
+
+    BEGIN
+    END.
+  }
+}
+

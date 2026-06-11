@@ -1,0 +1,119 @@
+﻿
+OBJECT Codeunit 5776 Warehouse Document-Print
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [External]
+    PROCEDURE PrintPickHeader@1(WhseActivHeader@1000 : Record 5766);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
+    BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::Pick);
+      WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::Pick,TRUE);
+    END;
+
+    [External]
+    PROCEDURE PrintPutAwayHeader@2(WhseActivHeader@1000 : Record 5766);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
+    BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::"Put-away");
+      WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::"Put-away",TRUE);
+    END;
+
+    [External]
+    PROCEDURE PrintMovementHeader@4(WhseActivHeader@1000 : Record 5766);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
+    BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::Movement);
+      WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::Movement,TRUE);
+    END;
+
+    [External]
+    PROCEDURE PrintInvtPickHeader@9(WhseActivHeader@1000 : Record 5766;HideDialog@1002 : Boolean);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
+    BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::"Invt. Pick");
+      WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::"Invt. Pick",NOT HideDialog);
+    END;
+
+    [External]
+    PROCEDURE PrintInvtPutAwayHeader@8(WhseActivHeader@1000 : Record 5766;HideDialog@1002 : Boolean);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
+    BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::"Invt. Put-away");
+      WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::"Invt. Pick",NOT HideDialog);
+    END;
+
+    [External]
+    PROCEDURE PrintInvtMovementHeader@10(WhseActivHeader@1000 : Record 5766;HideDialog@1002 : Boolean);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
+    BEGIN
+      WhseActivHeader.SETRANGE(Type,WhseActivHeader.Type::"Invt. Movement");
+      WhseActivHeader.SETRANGE("No.",WhseActivHeader."No.");
+      ReportSelectionWhse.PrintWhseActivHeader(WhseActivHeader,ReportSelectionWhse.Usage::"Invt. Movement",NOT HideDialog);
+    END;
+
+    [External]
+    PROCEDURE PrintRcptHeader@6(WarehouseReceiptHeader@1000 : Record 7316);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
+    BEGIN
+      WarehouseReceiptHeader.SETRANGE("No.",WarehouseReceiptHeader."No.");
+      ReportSelectionWhse.PrintWhseReceiptHeader(WarehouseReceiptHeader,FALSE);
+    END;
+
+    [External]
+    PROCEDURE PrintPostedRcptHeader@3(PostedWhseReceiptHeader@1000 : Record 7318);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
+    BEGIN
+      PostedWhseReceiptHeader.SETRANGE("No.",PostedWhseReceiptHeader."No.");
+      ReportSelectionWhse.PrintPostedWhseReceiptHeader(PostedWhseReceiptHeader,FALSE);
+    END;
+
+    [External]
+    PROCEDURE PrintShptHeader@7(WarehouseShipmentHeader@1000 : Record 7320);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
+    BEGIN
+      WarehouseShipmentHeader.SETRANGE("No.",WarehouseShipmentHeader."No.");
+      ReportSelectionWhse.PrintWhseShipmentHeader(WarehouseShipmentHeader,FALSE);
+    END;
+
+    [External]
+    PROCEDURE PrintPostedShptHeader@5(PostedWhseShipmentHeader@1000 : Record 7322);
+    VAR
+      ReportSelectionWhse@1001 : Record 7355;
+    BEGIN
+      PostedWhseShipmentHeader.SETRANGE("No.",PostedWhseShipmentHeader."No.");
+      ReportSelectionWhse.PrintPostedWhseShipmentHeader(PostedWhseShipmentHeader,FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,75 @@
+﻿
+OBJECT Report 5884 Calc. Phys. Invt. Order Count
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=Calc. Phys. Invt. Order Count;
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  OKPressed := TRUE;
+                END;
+
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=ENU=Options }
+
+      { 3   ;2   ;Field     ;
+                  CaptionML=ENU=Calculate Qty. Expected;
+                  ToolTipML=ENU=Specifies if you want the program to calculate and insert the contents of the field quantity expected for new created physical inventory order lines.;
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=CalcQtyExpected }
+
+      { 1   ;2   ;Field     ;
+                  CaptionML=ENU=Items Not on Inventory;
+                  ToolTipML=ENU=Specifies if journal lines should be created for items that are not on inventory, that is, items where the value in the Qty. (Calculated) field is 0.;
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=ZeroQty }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ZeroQty@1000 : Boolean;
+      CalcQtyExpected@1001 : Boolean;
+      OKPressed@1002 : Boolean;
+
+    [External]
+    PROCEDURE GetRequest@1(VAR ZeroQty2@1000 : Boolean;VAR CalcQtyExpected2@1001 : Boolean) : Boolean;
+    BEGIN
+      ZeroQty2 := ZeroQty;
+      CalcQtyExpected2 := CalcQtyExpected;
+      EXIT(OKPressed);
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

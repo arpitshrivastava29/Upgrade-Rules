@@ -1,0 +1,162 @@
+﻿
+OBJECT Page 361 Res. Availability Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=ENU=Lines;
+    SaveValues=Yes;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table2000000007;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 RESET;
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(PeriodFormMgt.FindDate(Which,Rec,PeriodType));
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(PeriodFormMgt.NextDate(Steps,Rec,PeriodType));
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       SetDateFilter;
+                       CalcLine;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=ENU=Period Start;
+                ToolTipML=ENU=Specifies a series of dates according to the selected time interval.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Period Start" }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=ENU=Period Name;
+                ToolTipML=ENU=Specifies the name of the period shown in the line.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Period Name" }
+
+    { 4   ;2   ;Field     ;
+                Name=Capacity;
+                CaptionML=ENU=Capacity;
+                ToolTipML=ENU=Specifies the total capacity for the corresponding time period.;
+                ApplicationArea=#Basic,#Suite;
+                DecimalPlaces=0:5;
+                SourceExpr=Resource.Capacity }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=ENU=Qty. on Order (Job);
+                ToolTipML=ENU=Specifies the amount of measuring units allocated to jobs with the status order.;
+                ApplicationArea=#Basic,#Suite;
+                DecimalPlaces=0:5;
+                SourceExpr=Resource."Qty. on Order (Job)" }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=ENU=Availability After Orders;
+                ToolTipML=ENU=Specifies capacity minus the quantity on order.;
+                ApplicationArea=#Basic,#Suite;
+                DecimalPlaces=0:5;
+                SourceExpr=CapacityAfterOrders }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=ENU=Job Quotes Allocation;
+                ToolTipML=ENU=Specifies the amount of measuring units allocated to jobs with the status quote.;
+                ApplicationArea=#Jobs;
+                DecimalPlaces=0:5;
+                SourceExpr=Resource."Qty. Quoted (Job)" }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=ENU=Availability After Quotes;
+                ToolTipML=ENU="Specifies capacity, minus quantity on order (Job), minus quantity on service order, minus job quotes allocation. ";
+                ApplicationArea=#Basic,#Suite;
+                DecimalPlaces=0:5;
+                SourceExpr=CapacityAfterQuotes }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=ENU=Qty. on Service Order;
+                ToolTipML=ENU=Specifies how many units of the item are allocated to service orders, meaning listed on outstanding service order lines.;
+                ApplicationArea=#Service;
+                SourceExpr=Resource."Qty. on Service Order" }
+
+    { 3   ;2   ;Field     ;
+                Name=QtyOnAssemblyOrder;
+                CaptionML=ENU=Qty. on Assembly Order;
+                ToolTipML=ENU=Specifies how many units of the item are allocated to assembly orders, which is how many are listed on outstanding assembly order headers.;
+                ApplicationArea=#Assembly;
+                SourceExpr=Resource."Qty. on Assembly Order" }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=ENU=Net Availability;
+                ToolTipML=ENU=Specifies capacity, minus the quantity on order, minus the jobs quotes allocation.;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=NetAvailability;
+                AutoFormatType=1 }
+
+  }
+  CODE
+  {
+    VAR
+      Resource@1006 : Record 156;
+      PeriodFormMgt@1003 : Codeunit 359;
+      CapacityAfterOrders@1002 : Decimal;
+      CapacityAfterQuotes@1001 : Decimal;
+      NetAvailability@1000 : Decimal;
+      PeriodType@1004 : 'Day,Week,Month,Quarter,Year,Accounting Period';
+      AmountType@1005 : 'Net Change,Balance at Date';
+
+    [External]
+    PROCEDURE Set@1(VAR NewRes@1000 : Record 156;NewPeriodType@1001 : Integer;NewAmountType@1002 : 'Net Change,Balance at Date');
+    BEGIN
+      Resource.COPY(NewRes);
+      PeriodType := NewPeriodType;
+      AmountType := NewAmountType;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE SetDateFilter@4();
+    BEGIN
+      IF AmountType = AmountType::"Net Change" THEN
+        Resource.SETRANGE("Date Filter","Period Start","Period End")
+      ELSE
+        Resource.SETRANGE("Date Filter",0D,"Period End");
+    END;
+
+    LOCAL PROCEDURE CalcLine@2();
+    BEGIN
+      Resource.CALCFIELDS(Capacity,"Qty. on Order (Job)","Qty. Quoted (Job)","Qty. on Service Order","Qty. on Assembly Order");
+      CapacityAfterOrders := Resource.Capacity - Resource."Qty. on Order (Job)";
+      CapacityAfterQuotes := CapacityAfterOrders - Resource."Qty. Quoted (Job)";
+      NetAvailability := CapacityAfterQuotes - Resource."Qty. on Service Order" - Resource."Qty. on Assembly Order";
+
+      OnAfterCalcLine(Resource,CapacityAfterOrders,CapacityAfterQuotes,NetAvailability);
+    END;
+
+    [Integration(TRUE,TRUE)]
+    LOCAL PROCEDURE OnAfterCalcLine@5(VAR Resource@1000 : Record 156;VAR CapacityAfterOrders@1003 : Decimal;VAR CapacityAfterQuotes@1002 : Decimal;VAR NetAvailability@1001 : Decimal);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

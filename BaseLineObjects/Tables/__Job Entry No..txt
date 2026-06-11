@@ -1,0 +1,35 @@
+﻿
+OBJECT Table 1015 Job Entry No.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11-22-17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=Job Entry No.;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=ENU=Primary Key;
+                                                   Editable=No }
+    { 2   ;   ;Entry No.           ;Integer       ;CaptionML=ENU=Entry No.;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

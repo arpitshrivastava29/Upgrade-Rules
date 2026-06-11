@@ -1,0 +1,35 @@
+﻿
+OBJECT Table 2000000146 Intelligent Cloud
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    ReplicateData=No;
+    CaptionML=ENU=Intelligent Cloud;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Text10        ;CaptionML=ENU=Primary Key }
+    { 2   ;   ;Enabled             ;Boolean       ;CaptionML=ENU=Enabled }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,34 @@
+﻿
+OBJECT Table 1754 Field Content Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=Field Content Buffer;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Value               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=ENU=Value;
+                                                   Description=The value of the field in the database }
+  }
+  KEYS
+  {
+    {    ;Value                                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

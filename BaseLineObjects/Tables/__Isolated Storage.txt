@@ -1,0 +1,47 @@
+﻿
+OBJECT Table 2000000107 Isolated Storage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03-24-19;
+    Time=12:00:00;
+    Version List=NAVW114.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    ReplicateData=No;
+    CaptionML=ENU=Isolated Storage;
+  }
+  FIELDS
+  {
+    { 1   ;   ;App Id              ;GUID          ;CaptionML=ENU=App Id }
+    { 2   ;   ;Scope               ;Option        ;CaptionML=ENU=Scope;
+                                                   OptionCaptionML=ENU=Module,User,Company,UserAndCompany;
+                                                   OptionString=Module,User,Company,UserAndCompany }
+    { 3   ;   ;Company Name        ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=ENU=Company Name }
+    { 4   ;   ;User Id             ;GUID          ;TableRelation=User."User Security ID";
+                                                   TestTableRelation=No;
+                                                   CaptionML=ENU=User Id }
+    { 5   ;   ;Key                 ;Text200       ;CaptionML=ENU=Key }
+    { 6   ;   ;Value               ;BLOB          ;CaptionML=ENU=Value }
+    { 7   ;   ;Encryption Status   ;Option        ;CaptionML=ENU=Encryption Status;
+                                                   OptionCaptionML=ENU=PlainText,Encrypted,PendingForEncryption;
+                                                   OptionString=PlainText,Encrypted,PendingForEncryption }
+  }
+  KEYS
+  {
+    {    ;App Id,Scope,Company Name,User Id,Key   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

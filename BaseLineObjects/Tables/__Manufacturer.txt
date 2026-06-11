@@ -1,0 +1,35 @@
+﻿
+OBJECT Table 5720 Manufacturer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=Manufacturer;
+    LookupPageID=Page5728;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Code                ;Code10        ;CaptionML=ENU=Code;
+                                                   NotBlank=Yes }
+    { 20  ;   ;Name                ;Text50        ;CaptionML=ENU=Name }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

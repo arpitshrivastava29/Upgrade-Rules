@@ -1,0 +1,54 @@
+﻿
+OBJECT Codeunit 2000000007 Filter Helper Triggers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09-19-18;
+    Time=12:00:00;
+    Version List=NAVW113.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [Business]
+    PROCEDURE MakeDateTimeFilter@214(VAR DateTimeFilterText@1000 : Text);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE MakeIntFilter@203(VAR IntFilterText@1000 : Text);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE MakeDateFilter@205(VAR DateFilterText@1000 : Text);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE MakeTextFilter@207(VAR TextFilterText@1000 : Text);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE MakeCodeFilter@209(VAR TextFilterText@1000 : Text);
+    BEGIN
+    END;
+
+    [Business]
+    PROCEDURE MakeTimeFilter@206(VAR TimeFilterText@1000 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+
